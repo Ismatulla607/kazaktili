@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoOil - Мұнай өңдеу зауыты</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* НЕГІЗГІ ПАРАМЕТРЛЕР */
+        :root {
+            --bg-color: #f9f9f9;
+            --text-color: #333333;
+            --accent-color: #4a6fa5;
+            --secondary-color: #8c92ac;
+            --success-color: #28a745; 
+            --danger-color: #dc3545; /* Ластану үшін қызыл түс */
+            --white: #ffffff;
+            --dark-overlay: rgba(0, 0, 0, 0.4);
+            --light-grey: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .btn-contact {
+            padding: 10px 25px;
+            border: 1px solid var(--text-color);
+            border-radius: 25px;
+            font-size: 0.9rem;
+        }
+
+        .btn-contact:hover {
+            background-color: var(--text-color);
+            color: var(--white);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(var(--dark-overlay), var(--dark-overlay)), 
+                        url('https://images.unsplash.com/photo-1518390930265-28408d3269b9?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .btn-main {
+            padding: 15px 40px;
+            background-color: var(--white);
+            color: var(--text-color);
+            font-weight: 600;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-main:hover {
+            background-color: var(--accent-color);
+            color: var(--white);
+        }
+
+        /* GENERAL SECTION STYLE */
+        .section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--accent-color);
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .about-text p {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* STATS (FACTORY) */
+        .stats {
+            background-color: var(--accent-color);
+            color: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 60px 10%;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 600;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* SERVICES */
+        .services {
+            background-color: var(--white);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-color);
+            padding: 40px;
+            border-radius: 5px;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        /* MAP 1 (FACTORY MONITORING) */
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .map-bg {
+            width: 100%;
+            height: 100%;
+            /* ИЗМЕНЕНИЕ: Добавлено ваше новое фото */
+            background-image: url('https://i.pinimg.com/1200x/db/7d/16/db7d16f96de1176af8a74f6535754dc1.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.8;
+            filter: grayscale(30%);
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 300px;
+        }
+
+        .sensor-point {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(40, 167, 69, 0.6);
+            border: 3px solid #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(40, 167, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+        }
+
+        /* KZ POLLUTION SECTION STYLES */
+        .pollution-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .pollution-map-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            height: 350px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .kz-map {
+            width: 100%;
+            height: 100%;
+            /* ИЗМЕНЕНИЕ: Добавлено ваше новое фото (внутренний квадрат) */
+            background-image: url('https://i.pinimg.com/736x/80/02/72/80027260f0688930ee458405a5eb4eb4.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hotspot {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: rgba(220, 53, 69, 0.5);
+            border-radius: 50%;
+            animation: danger-pulse 2s infinite;
+        }
+        
+        .hotspot-1 { top: 45%; left: 15%; }
+        .hotspot-2 { top: 55%; left: 18%; }
+        .hotspot-3 { top: 40%; left: 25%; }
+
+        @keyframes danger-pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.5); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        .pollution-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .pollution-stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .p-number {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--danger-color);
+        }
+
+        .p-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* TEAM / WORKFLOW SECTION */
+        .team-section {
+            background-color: var(--light-grey);
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .team-section .section-title {
+            color: var(--text-color);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .member-info {
+            padding: 25px;
+        }
+
+        .member-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .member-info p {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            line-height: 1.5;
+        }
+
+
+        /* CONTACT */
+        .contact {
+            text-align: center;
+        }
+
+        .form-box {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            background-color: var(--white);
+            font-family: inherit;
+        }
+
+        textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .btn-submit {
+            background-color: var(--text-color);
+            color: var(--white);
+            padding: 15px 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #222;
+            color: #888;
+            padding: 40px 10%;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .pollution-container { flex-direction: column; }
+            nav ul { display: none; }
+            .logo { flex-grow: 1; }
+            .map-wrapper { height: 300px; }
+            .team-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">EcoOil</div>
+        <nav>
+            <ul>
+                <li><a href="#about">Компания</a></li>
+                <li><a href="#services">Қызметтер</a></li>
+                <li><a href="#monitoring">Мониторинг</a></li>
+                <li><a href="#kz-ecology">ҚР Экологиясы</a></li>
+                <li><a href="#team">Команда</a></li>
+            </ul>
+        </nav>
+        <a href="#contact" class="btn-contact">Байланыс</a>
+    </header>
+
+    <section class="hero" style="background-image: linear-gradient(var(--dark-overlay), var(--dark-overlay)), url('https://i.pinimg.com/1200x/10/c0/1a/10c01a5bda927cb1681ee482ad832334.jpg');">
+        <h1>Болашақ энергиясы</h1>
+        <p>Инновациялық технологиялар арқылы жоғары сапалы мұнай өңдеу және экологиялық жауапкершілік.</p>
+        <button class="btn-main" onclick="document.getElementById('services').scrollIntoView()">Толығырақ</button>
+    </section>
+
+    <section id="about" class="section">
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Сапа мен Тұрақтылық</h3>
+                <p>Біздің зауыт — аймақтағы ең озық мұнай өңдеу кешендерінің бірі. Біз шикізатты терең өңдеу арқылы халықаралық стандарттарға сай келетін отын мен мұнай-химия өнімдерін шығарамыз.</p>
+                <p>Біздің мақсатымыз — табиғи ресурстарды тиімді пайдалану және қоршаған ортаға зиянды азайту. Біз өндірісте "жабық цикл" әдісін қолданамыз.</p>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=1000&auto=format&fit=crop" alt="Инженер зауытта">
+            </div>
+        </div>
+    </section>
+
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-number">99%</div>
+            <div class="stat-label">Өңдеу тереңдігі</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">70%</div>
+            <div class="stat-label">Мұнай қайта өңдеу</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Үздіксіз өндіріс</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Жылдық тәжірибе</div>
+        </div>
+    </div>
+
+    <section id="services" class="section services">
+        <h2 class="section-title">Біздің Қызметтер</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">●</div>
+                <h4>Бастапқы өңдеу</h4>
+                <p>Мұнайды фракцияларға бөлу және тазартудың заманауи әдістері.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">●</div>
+                <h4>Мұнай химиясы</h4>
+                <p>Полимерлер мен басқа да химиялық өнімдер өндірісі.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">●</div>
+                <h4>Логистика</h4>
+                <p>Өнімді қауіпсіз тасымалдау және қоймада сақтау қызметтері.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="monitoring" class="section">
+        <h2 class="section-title">Зауыт Аумағын Мониторингілеу</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: #666;">
+            Біз зауыт аумағындағы және санитарлық аймақтағы ауа сапасын тәулік бойы бақылаймыз.
+        </p>
+        
+        <div class="map-wrapper">
+            <div class="map-bg"></div>
+            
+            <div class="map-overlay">
+                <h4>Ауа сапасы индексі</h4>
+                <p style="font-size: 0.8rem; margin-top:5px;">Барлық датчиктер қалыпты режимде.</p>
+            </div>
+
+            <div class="sensor-point" style="top: 40%; left: 30%;"></div>
+            <div class="sensor-point" style="top: 35%; left: 55%;"></div>
+            <div class="sensor-point" style="top: 60%; left: 45%;"></div>
+            <div class="sensor-point" style="top: 50%; left: 70%;"></div>
+        </div>
+    </section>
+
+    <section id="ecology" style="
+        background: url('https://images.unsplash.com/photo-1473862170180-84427c485aca?q=80&w=1920&auto=format&fit=crop') center/cover fixed;
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    ">
+        <h2 style="color: white; font-size: 2.2rem; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Табиғатпен Үйлесімділік</h2>
+    </section>
+
+    <section id="kz-ecology" class="section" style="background-color: #f0f2f5;">
+        <h2 class="section-title">Қазақстандағы Экологиялық Жағдай</h2>
+        <p style="text-align: center; margin-bottom: 40px; color: #555; max-width: 800px; margin-left: auto; margin-right: auto;">
+            Мұнай өндіру аймақтарындағы тарихи ластану мәселелері және оларды шешу жолдары.
+            Төменде мұнай қалдықтары шоғырланған негізгі аймақтар көрсетілген.
+        </p>
+
+        <div class="pollution-container">
+            <div class="pollution-map-box">
+                <div class="kz-map"></div>
+                <div class="hotspot hotspot-1" title="Атырау облысы"></div>
+                <div class="hotspot hotspot-2" title="Маңғыстау облысы"></div>
+                <div class="hotspot hotspot-3" title="Ақтөбе облысы"></div>
+            </div>
+
+            <div class="pollution-info">
+                <div class="pollution-stat-row">
+                    <div>
+                        <div class="p-number">2.5 млн т</div>
+                        <div class="p-desc">Тарихи мұнай қалдықтары</div>
+                    </div>
+                    <div>
+                        <div class="p-number">120+</div>
+                        <div class="p-desc">Ластанған көлдер</div>
+                    </div>
+                </div>
+
+                <div class="pollution-stat-row">
+                    <div>
+                        <div class="p-number">5 млн га</div>
+                        <div class="p-desc">Бүлінген жер көлемі</div>
+                    </div>
+                    <div>
+                        <div class="p-number">30%</div>
+                        <div class="p-desc">Рекультивацияланған жер</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h4 style="margin-bottom: 10px;">EcoOil үлесі:</h4>
+                    <ul style="font-size: 0.9rem; color: #555; list-style-type: disc; padding-left: 20px;">
+                        <li>Жыл сайын 50 гектар жерді қалпына келтіру.</li>
+                        <li>Ескі кен орындарындағы мұнай шламын қайта өңдеу.</li>
+                        <li>Жергілікті су айдындарын тазарту бағдарламасы.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="team-section">
+        <h2 class="section-title">Біздің Мықты Команда</h2>
+        <p style="text-align: center; margin-bottom: 40px; color: #555; max-width: 800px; margin-left: auto; margin-right: auto;">
+            EcoOil – бұл өз ісін сүйетін, білікті және тәжірибелі мамандардың бірлестігі. Біздің жетістігіміз – әр қызметкердің қажырлы еңбегінің нәтижесі.
+        </p>
+
+        <div class="team-grid">
+            <div class="team-member">
+                <img src="https://i.pinimg.com/736x/cd/f6/23/cdf6239654eaa4b4dc1194ef910f16d5.jpg" alt="Сарапшы Инженер">
+                <div class="member-info">
+                    <h4>Сарапшы Инженер</h4>
+                    <p>Заманауи технологияларды енгізуге жауапты, инновациялық шешімдердің генераторы.</p>
+                </div>
+            </div>
+            <div class="team-member">
+                <img src="https://i.pinimg.com/736x/27/03/3e/27033e047dc2d6b2a2d04187c71e12a3.jpg" alt="Өндіріс Операторы">
+                <div class="member-info">
+                    <h4>Өндіріс Операторы</h4>
+                    <p>Өндіріс процестерін үздіксіз бақылайды және оңтайландырады, сапаны қамтамасыз етеді.</p>
+                </div>
+            </div>
+            <div class="team-member">
+                <img src="https://i.pinimg.com/736x/f1/c4/16/f1c416f8e6acaaa0c7fa7be6b7852262.jpg" alt="Техникалық маман">
+                <div class="member-info">
+                    <h4>Техникалық маман</h4>
+                    <p>Жабдықтардың дұрыс жұмыс істеуін қадағалайды, профилактикалық жұмыстарды жүргізеді.</p>
+                </div>
+            </div>
+            <div class="team-member">
+                <img src="https://i.pinimg.com/736x/4b/9d/2d/4b9d2dd217e937080783f1a992ff0b8a.jpg" alt="Экология жөніндегі маман">
+                <div class="member-info">
+                    <h4>Экология жөніндегі маман</h4>
+                    <p>Қоршаған ортаны қорғау шараларын әзірлейді және олардың орындалуын бақылайды.</p>
+                </div>
+            </div>
+        </div>
+
+        </section>
+
+    <section id="contact" class="section contact">
+        <h2 class="section-title">Бізбен байланысу</h2>
+        <div class="form-box">
+            <form>
+                <input type="text" placeholder="Аты-жөніңіз" required>
+                <input type="email" placeholder="Email поштаңыз" required>
+                <textarea placeholder="Хабарламаңыз..."></textarea>
+                <button type="submit" class="btn-submit">Жіберу</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 EcoOil. Барлық құқықтар қорғалған.</p>
+        <p>Алматы қ., Индустриалды аймақ, 12</p>
+    </footer>
+
+</body>
+</html>
